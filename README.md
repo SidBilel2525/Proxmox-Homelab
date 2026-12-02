@@ -7,11 +7,8 @@ A Proxmox VE homelab hosted on a Lenovo ThinkCentre Tiny, with private remote ac
 **Status:** Completed
 
 I built this homelab to manage my Lenovo ThinkCentre from home or remotely through the Proxmox web interface.
-
 An Ubuntu Server VM runs Tailscale as a subnet router and NGINX as a reverse proxy. A custom subdomain provides HTTPS access to the Proxmox dashboard without having to enter its port number.
-
 Remote devices connect through Tailscale. No router port forwarding was configured.
-
 Hosting a WordPress website on a separate Ubuntu Server VM will be a separate project.
 
 ## Hardware and Software
@@ -40,9 +37,7 @@ The Ubuntu VM has two roles:
 - **NGINX reverse proxy:** receives HTTPS connections on port `443` and forwards them to the Proxmox web interface on port `8006`.
 
 The NGINX configuration uses **TLS passthrough**. Proxmox presents and manages the Let's Encrypt certificate, while NGINX forwards the encrypted connection.
-
 The management subdomain resolves to the Ubuntu VM's Tailscale IP. Devices need to be connected to my tailnet to access the subdomain, including when they are on my home network.
-
 Proxmox can also be reached directly through its LAN IP and port `8006` from the home network or through the approved Tailscale route.
 
 ## Installation and Configuration
@@ -123,7 +118,6 @@ curl -4 --connect-timeout 10 --max-time 20 https://acme-v02.api.letsencrypt.org/
 ```
 
 The IPv4 request returned the ACME directory successfully. A connection test using the other IP protocol timed out.
-
 I adjusted the address preference in `/etc/gai.conf` so the system preferred IPv4, then retried the ACME account registration. Registration and the subsequent certificate order succeeded.
 
 ### NGINX Pointed to the Wrong IP
@@ -139,11 +133,8 @@ The proxy could then forward connections to Proxmox.
 ### Remote Domain Access
 
 The management domain worked on my home network, but it could not reach the Proxmox interface remotely through the reverse proxy.
-
 The DNS record initially pointed to the Ubuntu VM's LAN IP. A test that sent the request to Ubuntu's Tailscale IP confirmed that NGINX could forward it to Proxmox remotely.
-
 I changed the Porkbun A record to point to Ubuntu's Tailscale IP and verified remote access from my laptop and phone.
-
 The following screenshot shows the DNS record **before** the change, when it still pointed to Ubuntu's LAN IP:
 
 
