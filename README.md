@@ -94,12 +94,12 @@ The certificate viewer confirms that the certificate was issued by Let's Encrypt
 
 | Test | Expected result | Result |
 | --- | --- | --- |
-| Local Proxmox access | Open the Proxmox web interface from the home network. | Passed |
-| SSH access | Connect to the Proxmox host from a configured Windows PC using an SSH key. | Passed |
-| Ubuntu SSH access | Connect to Ubuntu using an authorized SSH key. | Passed |
-| Remote Proxmox access | Reach the Proxmox LAN IP on port `8006` from a device connected to Tailscale outside the home network. | Passed |
-| HTTPS certificate | Open the management domain over HTTPS with a certificate issued by Let's Encrypt. | Passed |
-| Remote domain access | Open the management domain without specifying a port from a laptop and phone connected to Tailscale. | Passed |
+| Local Proxmox access | Open the Proxmox web interface from the home network. | Success |
+| SSH access | Connect to the Proxmox host from a configured Windows PC using an SSH key. | Success |
+| Ubuntu SSH access | Connect to Ubuntu using an authorized SSH key. | Success |
+| Remote Proxmox access | Reach the Proxmox LAN IP on port `8006` from a device connected to Tailscale outside the home network. | Success |
+| HTTPS certificate | Open the management domain over HTTPS with a certificate issued by Let's Encrypt. | Success |
+| Remote domain access | Open the management domain without specifying a port from a laptop and phone connected to Tailscale. | Success |
 
 ## Troubleshooting
 
