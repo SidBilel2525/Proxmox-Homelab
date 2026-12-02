@@ -80,7 +80,8 @@ Proxmox can also be reached directly through its LAN IP and port `8006` from the
 - Configured a Porkbun DNS challenge plugin in Proxmox.
 - Ordered a certificate and verified that it was issued by Let's Encrypt.
 The certificate viewer confirms that the certificate was issued by Let's Encrypt:
-![Let's Encrypt certificate for the Proxmox management domain](images/letsencrypt-certificate.webp)
+  <img width="542" height="655" alt="image" src="https://github.com/user-attachments/assets/f8ed94ae-47a2-47f0-b432-76877d37f004" />
+
 
 ### NGINX Reverse Proxy
 
