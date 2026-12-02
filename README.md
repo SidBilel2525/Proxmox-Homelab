@@ -79,6 +79,8 @@ Proxmox can also be reached directly through its LAN IP and port `8006` from the
 - Registered a Let's Encrypt ACME account in Proxmox.
 - Configured a Porkbun DNS challenge plugin in Proxmox.
 - Ordered a certificate and verified that it was issued by Let's Encrypt.
+The certificate viewer confirms that the certificate was issued by Let's Encrypt:
+![Let's Encrypt certificate for the Proxmox management domain](images/letsencrypt-certificate.webp)
 
 ### NGINX Reverse Proxy
 
@@ -100,7 +102,7 @@ Proxmox can also be reached directly through its LAN IP and port `8006` from the
 | HTTPS certificate | Open the management domain over HTTPS with a certificate issued by Let's Encrypt. | Passed |
 | Remote domain access | Open the management domain without specifying a port from a laptop and phone connected to Tailscale. | Passed |
 
-## Troubleshooting and Lessons Learned
+## Troubleshooting
 
 ### ACME Registration Timed Out
 
