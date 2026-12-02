@@ -1,3 +1,5 @@
+🌐 **Language:** English | [Français](README.fr.md)
+
 # 🖥️ My Proxmox Homelab
 
 A Proxmox VE homelab hosted on a Lenovo ThinkCentre Tiny, with private remote access through Tailscale and HTTPS.
