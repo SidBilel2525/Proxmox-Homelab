@@ -137,7 +137,6 @@ The proxy could then forward connections to Proxmox.
 The management domain worked on my home network, but it could not reach the Proxmox interface remotely through the reverse proxy.
 The DNS record initially pointed to the Ubuntu VM's LAN IP. A test that sent the request to Ubuntu's Tailscale IP confirmed that NGINX could forward it to Proxmox remotely.
 I changed the Porkbun A record to point to Ubuntu's Tailscale IP and verified remote access from my laptop and phone.
-The following screenshot shows the DNS record **before** the change, when it still pointed to Ubuntu's LAN IP:
 
 
 ## References
