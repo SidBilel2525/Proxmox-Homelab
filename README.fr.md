@@ -9,11 +9,8 @@ Un homelab Proxmox VE hébergé sur un Lenovo ThinkCentre Tiny, avec un accès d
 **Statut :** Terminé
 
 J’ai créé ce homelab afin de gérer mon Lenovo ThinkCentre depuis mon réseau domestique ou à distance, au moyen de l’interface Web de Proxmox.
-
 Une machine virtuelle Ubuntu Server utilise Tailscale comme routeur de sous-réseau et NGINX comme serveur mandataire inverse. Un sous-domaine personnalisé permet d’accéder au tableau de bord Proxmox en HTTPS sans avoir à saisir son numéro de port.
-
 Les appareils distants se connectent par Tailscale. Aucune redirection de port n’a été configurée sur le routeur.
-
 L’hébergement d’un site WordPress sur une autre machine virtuelle Ubuntu Server fera l’objet d’un projet distinct.
 
 ## Matériel et logiciels
@@ -42,9 +39,7 @@ La machine virtuelle Ubuntu remplit deux rôles :
 - **Serveur mandataire inverse NGINX :** reçoit les connexions HTTPS sur le port `443` et les transmet à l’interface Web de Proxmox sur le port `8006`.
 
 La configuration NGINX utilise le **transfert TLS sans déchiffrement** (*TLS passthrough*). Proxmox présente et gère le certificat Let's Encrypt, tandis que NGINX transmet la connexion chiffrée.
-
 Le sous-domaine de gestion se résout vers l’adresse Tailscale de la machine virtuelle Ubuntu. Les appareils doivent être connectés à mon réseau Tailscale pour accéder au sous-domaine, y compris lorsqu’ils se trouvent sur mon réseau domestique.
-
 Proxmox reste également accessible directement par son adresse LAN et le port `8006`, depuis le réseau domestique ou au moyen de la route Tailscale approuvée.
 
 ## Installation et configuration
@@ -84,7 +79,7 @@ Proxmox reste également accessible directement par son adresse LAN et le port `
 
 La visionneuse de certificat confirme que le certificat a été émis par Let's Encrypt :
 
-<img width="540" height="626" alt="Certificat Let's Encrypt du domaine de gestion Proxmox" src="https://github.com/user-attachments/assets/f2c6b388-5c63-40d0-a8ed-6d2c719e8585" />
+<img width="540" height="626" alt="image" src="https://github.com/user-attachments/assets/f2c6b388-5c63-40d0-a8ed-6d2c719e8585" />
 
 ### Serveur mandataire inverse NGINX
 
@@ -125,7 +120,6 @@ curl -4 --connect-timeout 10 --max-time 20 https://acme-v02.api.letsencrypt.org/
 ```
 
 La requête IPv4 a retourné le répertoire ACME correctement. Un test de connexion utilisant l’autre protocole IP a expiré.
-
 J’ai modifié la préférence des adresses dans `/etc/gai.conf` afin que le système privilégie IPv4, puis j’ai relancé l’enregistrement du compte ACME. L’enregistrement et la demande de certificat ont ensuite réussi.
 
 ### NGINX pointait vers la mauvaise adresse IP
@@ -141,9 +135,7 @@ Le serveur mandataire pouvait ensuite transmettre les connexions à Proxmox.
 ### Accès distant par le domaine
 
 Le domaine de gestion fonctionnait sur mon réseau domestique, mais il ne permettait pas d’atteindre l’interface Proxmox à distance par le serveur mandataire inverse.
-
 L’enregistrement DNS pointait initialement vers l’adresse LAN de la machine virtuelle Ubuntu. Un test envoyant la requête vers son adresse Tailscale a confirmé que NGINX pouvait la transmettre à Proxmox à distance.
-
 J’ai modifié l’enregistrement A dans Porkbun pour qu’il pointe vers l’adresse Tailscale d’Ubuntu, puis j’ai vérifié l’accès distant depuis mon ordinateur portable et mon téléphone.
 
 ## Références
