@@ -18,9 +18,6 @@ Hosting a WordPress website on a separate Ubuntu Server VM will be a separate pr
 | Component | Setup |
 | --- | --- |
 | Host | Lenovo ThinkCentre Tiny |
-| Processor | Intel Core i5-7400T |
-| Memory | DDR4 RAM |
-| Storage | 256 GB SSD |
 | Network | Wired Gigabit Ethernet |
 | Hypervisor | Proxmox VE |
 | Remote-access VM | Ubuntu Server |
