@@ -18,9 +18,6 @@ L’hébergement d’un site WordPress sur une autre machine virtuelle Ubuntu Se
 | Composant | Configuration |
 | --- | --- |
 | Hôte | Lenovo ThinkCentre Tiny |
-| Processeur | Intel Core i5-7400T |
-| Mémoire | RAM DDR4 |
-| Stockage | SSD de 256 Go |
 | Réseau | Ethernet Gigabit filaire |
 | Hyperviseur | Proxmox VE |
 | Machine virtuelle d’accès distant | Ubuntu Server |
