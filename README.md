@@ -6,7 +6,7 @@ A Proxmox VE homelab hosted on a Lenovo ThinkCentre Tiny, with private remote ac
 
 ## :mag: Project Overview
 
-**Status:** Completed
+**Status:** Completed (Might upgrade infrastructure)
 
 I built this homelab to manage my Lenovo ThinkCentre from home or remotely through the Proxmox web interface.
 An Ubuntu Server VM runs Tailscale as a subnet router and NGINX as a reverse proxy. A custom subdomain provides HTTPS access to the Proxmox dashboard without having to enter its port number.
