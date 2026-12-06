@@ -1,6 +1,6 @@
 # 🖥️ Mon homelab Proxmox
 
-🌐 **Langue :** [English](README.md) | Français
+🌐 **Langue :** [Englais](README.md) | Français
 
 Un homelab Proxmox VE hébergé sur un Lenovo ThinkCentre Tiny, avec un accès distant privé grâce à Tailscale et HTTPS.
 
